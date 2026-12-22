@@ -1,6 +1,5 @@
 package de.zyk1or.tweaks;
 
-import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.input.CharInput;
 import net.minecraft.client.input.KeyInput;
@@ -325,7 +324,7 @@ public class ZykScreen extends Screen {
 
     // ---------- Eingaben ----------
     @Override
-    public boolean mouseClicked(Click click, boolean doubled) {
+    public boolean mouseClicked(net.minecraft.client.gui.Click click, boolean doubled) {
         if (click.button() != 0) return false;
         double a = sx(click.x()), b = sy(click.y());
         for (Hit h : hits) if (h.in(a, b)) {
@@ -339,12 +338,12 @@ public class ZykScreen extends Screen {
         return true;
     }
 
-    @Override public boolean mouseDragged(Click click, double dx, double dy) {
+    @Override public boolean mouseDragged(net.minecraft.client.gui.Click click, double dx, double dy) {
         if (dragging != null) dragging.click.at(sx(click.x()), sy(click.y()));
         return true;
     }
 
-    @Override public boolean mouseReleased(Click click) {
+    @Override public boolean mouseReleased(net.minecraft.client.gui.Click click) {
         if (dragging != null && page == Page.DESIGN) { // GUI-Größe erst beim Loslassen anwenden
             Hit h = dragging; dragging = null;
             h.click.at(sx(click.x()), sy(click.y()));
